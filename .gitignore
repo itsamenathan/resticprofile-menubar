@@ -2,7 +2,3 @@
 build/
 *.app/
 *.dSYM/
-
-# Personal Shortcuts are separate from the menu bar app source.
-Pause Restic.shortcut
-Resume Restic.shortcut
