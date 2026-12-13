@@ -80,9 +80,10 @@ final class AppPreferences: NSObject, ObservableObject, UNUserNotificationCenter
         content.sound = .default
         content.userInfo = ["jobID": job.label, "runTimestamp": run.date.timeIntervalSince1970]
         let request = UNNotificationRequest(identifier: "\(job.storageKey)-\(run.date.timeIntervalSince1970)", content: content, trigger: nil)
-        UNUserNotificationCenter.current().add(request) { error in
-            if error != nil {
-                Task { @MainActor [weak self] in self?.settingsError = "A failure notification could not be delivered. Check notification permissions in System Settings." }
+        UNUserNotificationCenter.current().add(request) { [weak self] error in
+            guard error != nil else { return }
+            Task { @MainActor [weak self] in
+                self?.settingsError = "A failure notification could not be delivered. Check notification permissions in System Settings."
             }
         }
     }

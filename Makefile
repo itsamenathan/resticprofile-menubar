@@ -2,9 +2,16 @@ APP := build/Restic Backup Toggle.app
 SOURCES := ResticBackupToggle.swift AppDelegate.swift ResticMenuIcon.swift ResticBrand.swift BackupPanel.swift SetupCheckView.swift SetupCheck.swift ScheduledJob.swift JobStatus.swift BackupHistory.swift AppPreferences.swift
 SWIFT_FLAGS := -swift-version 6 -target $(shell uname -m)-apple-macosx14.0 -parse-as-library -framework SwiftUI -framework AppKit
 
-.PHONY: build test test-native-ui test-integration install clean
+.PHONY: check-xcode build test test-native-ui test-integration install clean
 
-build:
+check-xcode:
+	@xcodebuild -version >/dev/null 2>&1 || { \
+		echo "Build requires the full Xcode toolchain; Command Line Tools alone cannot load SwiftUI macros." >&2; \
+		echo "Install Xcode, open it once, then select it with: sudo xcode-select --switch /Applications/Xcode.app/Contents/Developer" >&2; \
+		exit 1; \
+	}
+
+build: check-xcode
 	mkdir -p "$(APP)/Contents/MacOS" "$(APP)/Contents/Resources"
 	swiftc $(SWIFT_FLAGS) -O $(SOURCES) -o "$(APP)/Contents/MacOS/ResticBackupToggle"
 	swiftc -swift-version 6 -parse-as-library ResticBrand.swift Scripts/GenerateIcon.swift -o build/GenerateIcon

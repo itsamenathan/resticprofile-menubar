@@ -7,7 +7,8 @@ separately, with their profile and command names.
 
 ## Requirements
 
-- macOS 14 or later and Swift 6 to build.
+- macOS 14 or later and Xcode with Swift 6 to build. Command Line Tools alone do
+  not include the SwiftUI macro implementation required by the app.
 - `resticprofile` schedules installed as user LaunchAgents in
   `~/Library/LaunchAgents`.
 
